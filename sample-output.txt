@@ -1,0 +1,61 @@
+$ python3 robinhood.py transfers NVDA
+1. transfers of NVDA (0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec): 10 rows in 0.19 s
+  2026-12-17T06:15:53Z        0.149702  $19.09      0xe73ce8..36f8 -> 0xee141c..6d50
+  2026-12-17T06:15:53Z        1.960591  $250.05     0x8366a3..0951 -> 0x22d3c5..5c23
+  2026-12-17T06:15:52Z        0.036676  $4.68       0x8a2ff5..27aa -> 0x6e2a35..6919
+  2026-12-17T06:15:52Z        0.036676  $4.68       0x6e2a35..6919 -> 0x2a7f3d..bb4f
+  2026-12-17T06:15:52Z        0.036676  $4.68       0x2a7f3d..bb4f -> 0x18a5af..12cd
+
+$ python3 robinhood.py holders NVDA
+2. holders of NVDA (0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec) in 0.81 s
+  hold it now: 200,806   ever held it: 438,968   tokens held: 150,308.91
+  0x8366a39cc670b4001a1121b8f6a443a643e40951        21349.61   14.2%  Uniswap v4 PoolManager
+  0x94bab9693ba2f6358507effcbd372b0660afff9d        11124.58    7.4%  
+  0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3        10839.26    7.2%  
+  0x28c66690ae101a4f07546b07a2ac8eb439b6c245         6303.50    4.2%  
+  0x9d53d5e3bd5e8d4cbfa6db1ca238aea02e651010         4904.39    3.3%  
+  0x9f1920d0cbb63ed03376a1e09fd2851d601234c8         4505.76    3.0%  
+
+$ python3 robinhood.py trades NVDA
+3. DEX trades of NVDA (0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec): 10 rows in 0.37 s
+  2026-12-17T06:15:53Z  Sell     0.149702 at $127.6453   = $19.10      vs WETH  aerodrome_slipstream   0x1afccd..3644
+  2026-12-17T06:15:52Z  Sell     0.036676 at $127.5794   = $4.68       vs USDG  up_slipstream          0x704f48..b18e
+  2026-12-17T06:15:49Z  Buy      0.124324 at $127.6648   = $15.88      vs WETH  ramses_v3              0x682968..c7b3
+  2026-12-17T06:15:49Z  Buy      1.760420 at $127.6467   = $224.77     vs WETH  aerodrome_slipstream   0x1d1fa2..b3d8
+  2026-12-17T06:15:35Z  Buy      1.923490 at $127.5444   = $245.45     vs USDG  uniswap_v3             0x1e7d28..d909
+
+$ python3 robinhood.py balance 0x28c66690ae101a4f07546b07a2ac8eb439b6c245
+4. balances of 0x28c66690ae101a4f07546b07a2ac8eb439b6c245: 107 tokens in 0.09 s
+   1112828822.000000  SHIB       0x181845e998081da2b63582e135ba3c7ad05e9ff9 
+      1193012.242080  Liluni     0x4a6eec8a30b49d289b9fc865fd374b4d61eab8fb 
+       229824.462722  USDG       0x5fc5360d0400a0fd4f2af552add042d716f1d168 
+         8685.000000  POTATCHI   0xfad17d7cc41d9c9ca4a459da798a4446dd217974 
+         6303.498643  NVDA       0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec stock token
+         4211.691146  SEEDHOOD   0xa5fae2de56c73c37b95c9a8638b8114151387777 
+         3024.852540  GOOGL      0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3 stock token
+         2026.000000  AVNT       0x3cae51882495b2a2dce68b062e5143245d2b7f5d 
+  ...
+
+$ python3 robinhood.py stream NVDA 60
+5. live trades of NVDA (0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec) for 60 seconds
+  2026-12-17T06:12:10Z  Buy      0.156407 at $127.2800   = $19.93      vs WETH  uniswap_v4
+  2026-12-17T06:12:10Z  Buy      0.112847 at $127.3970   = $14.38      vs WETH  ramses_v3
+  2026-12-17T06:12:10Z  Buy      3.034256 at $127.3694   = $386.66     vs WETH  uniswap_v3
+  2026-12-17T06:12:10Z  Buy      0.233160 at $127.3262   = $29.71      vs ETH   uniswap_v4
+  2026-12-17T06:12:10Z  Buy      0.756774 at $127.3753   = $96.44      vs WETH  uniswap_v3
+  ...
+  105 trades. Seconds from block time to arrival: median 0.8, slowest 1.4
+
+$ python3 robinhood.py stats 30
+Robinhood Chain, 2026-11-17 to 2026-12-16 (30 full UTC days)
+  2026-11-17     5,216,795 transactions    219,862 wallets
+  2026-11-18     4,778,674 transactions    192,593 wallets
+  2026-11-19     5,344,885 transactions    227,477 wallets
+  ...
+  2026-12-16     4,592,981 transactions    285,218 wallets
+  transactions: 141,759,631 in total, median day 4,769,190
+  wallets that sent a transaction: 3,478,088 in the window, median day 257,205
+  stock tokens: 224 in tokens.csv, 209 traded on a DEX, 13,400,287 trades, $2,994,039,048
+
+$ python3 robinhood.py tokens
+tokens.csv: 224 contracts from the factory, 215 with a transfer in the last 30 days
