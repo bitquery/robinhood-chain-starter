@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Robinhood Chain starter: five queries and one live stream on the Bitquery API.
+"""Robinhood Chain starter: five queries on the Bitquery API. The fifth is a live stream.
 
     export BITQUERY_TOKEN=...            # https://account.bitquery.io/user/api_v2/access_tokens
     python3 robinhood.py transfers NVDA  # 1. latest transfers of a stock token
@@ -9,11 +9,12 @@
     python3 robinhood.py stream NVDA 60  # 5. live trades for 60 seconds
     python3 robinhood.py stats 30        # daily transactions, wallets and stock token trades
     python3 robinhood.py tokens          # rebuild tokens.csv from the stock token factory
+    python3 robinhood.py all NVDA WALLET # queries 1 to 4 in a row, five rows each, with the time taken
 
 A token is a ticker from tokens.csv (NVDA) or a contract address (0x...).
 The queries need no packages. The stream needs `pip install websockets`.
 """
-import asyncio, csv, json, os, re, sys, time, urllib.error, urllib.request
+import asyncio, csv, json, os, re, statistics, sys, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 
 API = "https://streaming.bitquery.io/graphql"
@@ -367,8 +368,8 @@ def stats(days=30):
     addresses = [row["address"] for row in load_tokens()]
     traded, _ = call(STOCK_TRADES, {"tokens": addresses, "since": start, "before": end}, timeout=120)
     rows = daily["EVM"]["Transactions"]
-    counts = sorted(int(row["transactions"]) for row in rows)
-    wallets = sorted(int(row["wallets"]) for row in rows)
+    counts = [int(row["transactions"]) for row in rows]
+    wallets = [int(row["wallets"]) for row in rows]
     whole = total["EVM"]["Transactions"][0]
     tokens = {}
     for row in traded["Trading"]["Trades"]:
@@ -380,9 +381,9 @@ def stats(days=30):
         print("  %s  %12s transactions  %9s wallets" % (row["Block"]["Date"],
               format(int(row["transactions"]), ","), format(int(row["wallets"]), ",")))
     print("  transactions: %s in total, median day %s" % (
-        format(int(whole["transactions"]), ","), format(counts[len(counts) // 2], ",")))
+        format(int(whole["transactions"]), ","), format(round(statistics.median(counts)), ",")))
     print("  wallets that sent a transaction: %s in the window, median day %s" % (
-        format(int(whole["wallets"]), ","), format(wallets[len(wallets) // 2], ",")))
+        format(int(whole["wallets"]), ","), format(round(statistics.median(wallets)), ",")))
     print("  stock tokens: %d in tokens.csv, %d traded on a DEX, %s trades, $%s" % (
         len(addresses), len(tokens), format(sum(v[0] for v in tokens.values()), ","),
         format(sum(v[1] for v in tokens.values()), ",.0f")))

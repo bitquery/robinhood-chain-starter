@@ -1,6 +1,6 @@
 # Robinhood Chain starter
 
-Five queries and one live stream for Robinhood Chain (chain ID 4663), built on the [Bitquery API](https://docs.bitquery.io/docs/blockchain/robinhood/). It is one Python file with no packages to install for the queries.
+Five queries for Robinhood Chain (chain ID 4663), the fifth a live stream, built on the [Bitquery API](https://docs.bitquery.io/docs/blockchain/robinhood/). It is one Python file with no packages to install for the queries.
 
 | Command | What it returns | Dataset |
 | --- | --- | --- |
@@ -10,7 +10,8 @@ Five queries and one live stream for Robinhood Chain (chain ID 4663), built on t
 | `balance WALLET` | Every token a wallet holds, with stock tokens marked | `combined` |
 | `stream NVDA 60` | Live trades over a WebSocket for 60 seconds | live |
 | `stats 30` | Daily transactions, wallets and stock token trades | `combined` and Trading cubes |
-| `tokens` | Rebuilds `tokens.csv` from the stock token factory | `archive` |
+| `tokens` | Rebuilds `tokens.csv` from the stock token factory | `archive` and `combined` |
+| `all NVDA WALLET` | Queries 1 to 4 in a row, five rows each, with the time taken | as above |
 
 The article that walks through the build: [Robinhood Chain for developers](https://bitquery.io/blog/robinhood-chain-developer-guide).
 
@@ -18,7 +19,7 @@ The article that walks through the build: [Robinhood Chain for developers](https
 
 ```mermaid
 flowchart LR
-    A[Ticker or address] --> B[tokens.csv<br/>224 factory tokens]
+    A[Ticker or address] --> B[tokens.csv<br/>224 factory contracts]
     B --> C[robinhood.py]
     C --> D[GraphQL endpoint<br/>four queries]
     C --> E[WebSocket<br/>live trades]
@@ -27,7 +28,7 @@ flowchart LR
 ```
 
 - `robinhood.py` holds every query as a constant at the top of the file. Copy any of them into the [Bitquery IDE](https://ide.bitquery.io).
-- `tokens.csv` lists the 224 contracts created by Robinhood's stock token factory, `0x4783c67b63de2b358ac5951a7d41f47a38f3c046`. A ticker such as `NVDA` resolves only through this file, never by name.
+- `tokens.csv` lists the 224 contracts created by Robinhood's stock token factory, `0x4783c67b63de2b358ac5951a7d41f47a38f3c046`. A ticker such as `NVDA` resolves only through this file, never by name. Nine of the 224 had no transfer in the 30 days before the file was built, so their ticker and name are empty.
 - Nothing is written to disk except `tokens.csv`, and only when you run `tokens`.
 
 ## Run it
@@ -83,4 +84,4 @@ A run on 17 December 2026 is in [sample-output.txt](sample-output.txt).
 
 ## Cost
 
-Each query is one API call. A real-time call costs 5 points, so `transfers` and `trades` together cost 10 points.
+Each query is one API call. `stats` makes three calls and `tokens` makes two. A real-time call costs 5 points, so `transfers` and `trades` together cost 10 points.
